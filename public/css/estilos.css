@@ -1,0 +1,196 @@
+:root {
+  --app-bg: #0c0f14;
+  --app-surface: #151a22;
+  --app-surface-2: #1c2330;
+  --app-border: #3a4556;
+  --app-focus: #ffd43b;
+  --app-selected: #ffc107;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: #f3f6fa;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.app-header {
+  background-color: var(--app-surface);
+}
+
+.app-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+}
+
+.app-subpanel {
+  background-color: var(--app-surface-2);
+}
+
+.app-barra-acciones {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 20;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Foco de altísimo contraste para teclado y baja visión */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--app-focus) !important;
+  outline-offset: 3px !important;
+}
+
+/* Botones con área táctil/clic cómoda */
+.btn {
+  min-block-size: 44px;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  background: var(--app-focus);
+  color: #000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.app-lista-carpetas {
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: var(--app-surface-2);
+}
+
+.app-progress {
+  height: 1.4rem;
+  accent-color: #20c997;
+}
+
+/* Tarjetas de grupo y de imagen */
+.grupo-card {
+  background-color: var(--app-surface);
+  border: 2px solid var(--app-border);
+  border-radius: 0.85rem;
+}
+
+.grupo-card.grupo-activo {
+  border-color: #38bdf8;
+}
+
+.grupo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.imagen-card {
+  background-color: var(--app-surface-2);
+  border: 3px solid var(--app-border);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.imagen-card.marcada {
+  border-color: var(--app-selected);
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.35);
+}
+
+.imagen-preview-wrap {
+  background-color: #07090d;
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 0.55rem 0.55rem 0 0;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.imagen-preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.imagen-meta {
+  font-size: 0.95rem;
+}
+
+.imagen-ruta {
+  font-size: 0.85rem;
+  color: #b7c4d6;
+  word-break: break-all;
+}
+
+/* Diálogos nativos <dialog> con prevención de scroll del fondo */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.app-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--app-surface);
+  color: #f3f6fa;
+  border: 2px solid var(--app-border);
+  border-radius: 0.85rem;
+  padding: 1.5rem;
+  width: min(92vw, 560px);
+  max-height: 90vh;
+}
+
+.app-dialog-lg[open] {
+  width: min(94vw, 780px);
+}
+
+.app-dialog-xl[open] {
+  width: min(96vw, 1100px);
+}
+
+.app-explorador-lista {
+  max-height: 45vh;
+  overflow-y: auto;
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+}
+
+.app-zoom-img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #000;
+}
+
+kbd {
+  background: #2b3444;
+  color: #fff;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid #4d5b72;
+}
