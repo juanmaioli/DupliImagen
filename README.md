@@ -1,4 +1,4 @@
-# 🖼️ DupliImagen
+# 🪞 DupliImagen
 
 [Ir a Instalación](#2-⚙️-instalación) · [Uso](#3-🚀-uso) · [Atajos de teclado](#4-⌨️-atajos-de-teclado) · [API](#5-🔌-endpoints-de-la-api)
 
