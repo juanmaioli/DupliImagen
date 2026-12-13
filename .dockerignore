@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+data/
+cuarentena/
+.env
+.git/
+.gitignore
+GEMINI.md
+README.md
+compose.yml
+Dockerfile

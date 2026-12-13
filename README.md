@@ -1,6 +1,6 @@
 # 🪞 DupliImagen
 
-[Ir a Instalación](#2-⚙️-instalación) · [Uso](#3-🚀-uso) · [Atajos de teclado](#4-⌨️-atajos-de-teclado) · [API](#5-🔌-endpoints-de-la-api)
+[Ir a Instalación](#2-⚙️-instalación) · [Uso](#3-🚀-uso) · [Atajos de teclado](#4-⌨️-atajos-de-teclado) · [API](#5-🔌-endpoints-de-la-api) · [Docker](#6-🐳-docker-y-docker-compose)
 
 Aplicación web local en **Node.js + Python** para detectar, comparar y gestionar **imágenes duplicadas por contenido visual** (`pHash` + `dHash`), con caché en **SQLite**, interfaz **Bootstrap 5.3 modo oscuro de alto contraste** y acciones seguras con **Cuarentena**.
 
@@ -89,3 +89,25 @@ Abrí en tu navegador: **http://127.0.0.1:3080**
 | `POST` | `/api/cuarentena/restaurar` | Restaura una imagen desde cuarentena a su ruta original |
 | `POST` | `/api/cuarentena/vaciar` | Elimina definitivamente los archivos en cuarentena |
 | `DELETE` | `/api/cache` | Vacía el caché de hashes en SQLite |
+
+---
+
+## 6. 🐳 Docker y Docker Compose
+
+Podés compilar y levantar **DupliImagen** en un contenedor con límites de recursos (`0.5` CPU y `512M` de RAM) usando `compose.yml`.
+
+1. Editá el volumen de imágenes en `compose.yml` si querés apuntar a otra carpeta local (por defecto monta `~/Imágenes` en `/imagenes`).
+2. Compilá y arrancá el contenedor en segundo plano:
+
+```bash
+docker compose up -d --build
+```
+
+3. Abrí en tu navegador: **http://127.0.0.1:3080**
+
+Para ver logs o detener el servicio:
+
+```bash
+docker compose logs -f
+docker compose down
+```

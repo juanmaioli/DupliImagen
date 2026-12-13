@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3080:3080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3080
+      - DEFAULT_ROOT_DIR=/imagenes
+      - CUARENTENA_DIR=/app/cuarentena
+      - DB_PATH=/app/data/dupliimagen.db
+      - PYTHON_BIN=/app/.venv/bin/python
+    volumes:
+      - ./data:/app/data
+      - ./cuarentena:/app/cuarentena
+      - ~/Imágenes:/imagenes
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    restart: unless-stopped
