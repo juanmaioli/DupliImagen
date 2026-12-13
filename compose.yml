@@ -10,9 +10,12 @@ services:
       - CUARENTENA_DIR=/app/cuarentena
       - DB_PATH=/app/data/dupliimagen.db
       - PYTHON_BIN=/app/.venv/bin/python
+      - SSL_CERT_PATH=/app/ssl/drawers.docker.crt
+      - SSL_KEY_PATH=/app/ssl/drawers.docker.key
     volumes:
       - ./data:/app/data
       - ./cuarentena:/app/cuarentena
+      - ./ssl:/app/ssl:ro
       - ~/Imágenes:/imagenes
     deploy:
       resources:

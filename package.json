@@ -1,6 +1,6 @@
 {
   "name": "dupliimagen",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Aplicación web local para buscar, comparar y gestionar imágenes duplicadas por contenido visual.",
   "main": "src/server.js",
   "scripts": {

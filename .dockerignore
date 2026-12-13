@@ -5,6 +5,7 @@ __pycache__/
 data/
 cuarentena/
 .env
+ssl/
 .git/
 .gitignore
 GEMINI.md

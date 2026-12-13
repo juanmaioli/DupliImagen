@@ -52,12 +52,14 @@ Abrí en tu navegador: **http://127.0.0.1:3080**
 
 | Variable | Descripción | Valor por defecto |
 | :--- | :--- | :--- |
-| `PORT` | Puerto HTTP local | `3080` |
+| `PORT` | Puerto del servidor | `3080` |
 | `HOST` | Dirección de escucha | `127.0.0.1` |
 | `DEFAULT_ROOT_DIR` | Carpeta inicial del explorador | `/home/juan` |
 | `CUARENTENA_DIR` | Carpeta donde se guardan las imágenes en cuarentena | `./cuarentena` |
 | `DB_PATH` | Ruta de la base SQLite | `./data/dupliimagen.db` |
 | `PYTHON_BIN` | Binario de Python del entorno virtual | `./.venv/bin/python` |
+| `SSL_CERT_PATH` | Ruta al certificado SSL (opcional, habilita HTTPS) | — |
+| `SSL_KEY_PATH` | Ruta a la clave privada SSL (opcional, habilita HTTPS) | — |
 
 ---
 
@@ -96,14 +98,15 @@ Abrí en tu navegador: **http://127.0.0.1:3080**
 
 Podés compilar y levantar **DupliImagen** en un contenedor con límites de recursos (`0.5` CPU y `512M` de RAM) usando `compose.yml`.
 
-1. Editá el volumen de imágenes en `compose.yml` si querés apuntar a otra carpeta local (por defecto monta `~/Imágenes` en `/imagenes`).
-2. Compilá y arrancá el contenedor en segundo plano:
+1. Colocá los certificados SSL en `./ssl/` (`drawers.docker.crt` y `drawers.docker.key`), que se montan en modo solo lectura (`/app/ssl:ro`).
+2. Editá el volumen de imágenes en `compose.yml` si querés apuntar a otra carpeta local (por defecto monta `~/Imágenes` en `/imagenes`).
+3. Compilá y arrancá el contenedor en segundo plano:
 
 ```bash
 docker compose up -d --build
 ```
 
-3. Abrí en tu navegador: **http://127.0.0.1:3080**
+4. Abrí en tu navegador: **https://localhost:3080**
 
 Para ver logs o detener el servicio:
 
