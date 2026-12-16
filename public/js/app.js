@@ -689,7 +689,15 @@
 
       const info = document.createElement('div');
       info.className = 'text-break';
-      info.innerHTML = `<strong>${item.nombre}</strong> <span class="text-light-emphasis">(${formatearBytes(item.tamano)})</span><div class="small text-light-emphasis font-monospace">${item.ruta_origen}</div>`;
+      const tituloNombre = document.createElement('strong');
+      tituloNombre.textContent = item.nombre;
+      const spanTamano = document.createElement('span');
+      spanTamano.className = 'text-light-emphasis';
+      spanTamano.textContent = ` (${formatearBytes(item.tamano)})`;
+      const divRuta = document.createElement('div');
+      divRuta.className = 'small text-light-emphasis font-monospace';
+      divRuta.textContent = item.ruta_origen;
+      info.append(tituloNombre, spanTamano, divRuta);
 
       const btnRestaurar = document.createElement('button');
       btnRestaurar.type = 'button';
