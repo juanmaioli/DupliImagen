@@ -1,4 +1,4 @@
-FROM node:22-slim
+FROM oven/bun:1-slim
 
 WORKDIR /app
 
@@ -7,9 +7,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
-# Dependencias de Node.js
-COPY package.json package-lock.json* ./
-RUN npm install --omit=dev
+# Dependencias de Bun
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --production
 
 # Dependencias de Python en entorno virtual
 COPY requirements.txt ./
@@ -32,4 +32,4 @@ ENV NODE_ENV=production \
 
 EXPOSE 3080
 
-CMD ["node", "src/server.js"]
+CMD ["bun", "src/server.js"]

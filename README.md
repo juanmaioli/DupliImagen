@@ -2,14 +2,14 @@
 
 [Ir a Instalación](#2-⚙️-instalación) · [Uso](#3-🚀-uso) · [Atajos de teclado](#4-⌨️-atajos-de-teclado) · [API](#5-🔌-endpoints-de-la-api) · [Docker](#6-🐳-docker-y-docker-compose)
 
-Aplicación web local en **Node.js + Python** para detectar, comparar y gestionar **imágenes duplicadas por contenido visual** (`pHash` + `dHash`), con caché en **SQLite**, interfaz **Bootstrap 5.3 modo oscuro de alto contraste** y acciones seguras con **Cuarentena**.
+Aplicación web local en **Bun + Python** para detectar, comparar y gestionar **imágenes duplicadas por contenido visual** (`pHash` + `dHash`), con caché en **SQLite**, interfaz **Bootstrap 5.3 modo oscuro de alto contraste** y acciones seguras con **Cuarentena**.
 
 ---
 
 ## 1. ✨ Características principales
 
 - **Detección por similitud visual:** combina `pHash` y `dHash` (`imagehash`) para encontrar duplicados aunque cambien la resolución, el peso o la compresión.
-- **Caché en SQLite (`better-sqlite3`):** guarda hashes y metadatos en disco para que los re-escaneos sean casi instantáneos.
+- **Caché en SQLite (`bun:sqlite`):** guarda hashes y metadatos en disco para que los re-escaneos sean casi instantáneos.
 - **Selector visual multi-carpeta:** permite elegir una o varias carpetas e incluir subcarpetas.
 - **Comparación cómoda y accesible:** modo oscuro de alto contraste, tarjetas grandes lado a lado, vista ampliada (lupa) y navegación por teclado.
 - **Acciones seguras:**
@@ -23,14 +23,14 @@ Aplicación web local en **Node.js + Python** para detectar, comparar y gestiona
 ## 2. ⚙️ Instalación
 
 ### Requisitos previos
-- **Node.js** 20 o superior
+- **Bun** 1.0 o superior
 - **Python** 3.10 o superior
 
 ### Pasos
 
 ```bash
 cd /home/juan/Documentos/Dev/Apps/DupliImagen
-npm install
+bun install
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
@@ -43,7 +43,13 @@ cp .env.example .env
 Iniciá el servidor local:
 
 ```bash
-npm start
+bun start
+```
+
+Para desarrollo con recarga automática:
+
+```bash
+bun dev
 ```
 
 Abrí en tu navegador: **http://127.0.0.1:3080**

@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
-const Database = require('better-sqlite3');
+const { Database } = require('bun:sqlite');
 
 const dbPath = path.resolve(process.env.DB_PATH || './data/dupliimagen.db');
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
-const db = new Database(dbPath);
-db.pragma('journal_mode = WAL');
-db.pragma('synchronous = NORMAL');
+const db = new Database(dbPath, { create: true });
+db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA synchronous = NORMAL;');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS imagenes_cache (
